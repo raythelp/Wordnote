@@ -83,13 +83,13 @@ export default function AddWord() {
   };
 
   return (
-    <div className="max-w-xl mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="max-w-xl mx-auto space-y-6 md:space-y-8 animate-in fade-in duration-500">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">Add New Word</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Add New Word</h1>
         <p className="text-gray-500 mt-2">Expand your vocabulary base.</p>
       </header>
 
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 p-5 sm:p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
         <div className="space-y-2">
           <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Word (English)</label>
           <input 

@@ -78,17 +78,17 @@ export default function Study() {
 
   return (
     <div className="max-w-2xl mx-auto flex flex-col items-center justify-center h-full min-h-[70vh] animate-in fade-in duration-500">
-      <div className="w-full bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-xl p-8 md:p-12 text-center">
+      <div className="w-full bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-xl p-5 sm:p-8 md:p-12 text-center">
         <span className="text-gray-400 text-sm tracking-widest uppercase">Word</span>
-        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mt-4">{currentCard.word}</h1>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mt-4 break-words">{currentCard.word}</h1>
 
-        <div className="mt-10 grid grid-cols-1 gap-3 text-left">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-2 sm:gap-3 text-left">
           {choices.map(choice => (
             <button
               key={choice}
               onClick={() => handleSelectChoice(choice)}
               className={clsx(
-                'w-full rounded-xl px-4 py-3 border transition-all',
+                'w-full rounded-xl px-4 py-3 border transition-all text-sm sm:text-base',
                 !isAnswered && 'bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700 hover:border-indigo-400 dark:hover:border-indigo-500',
                 isAnswered && choice === currentCard.translation && 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-700 text-green-700 dark:text-green-300',
                 isAnswered && selectedChoice === choice && choice !== currentCard.translation && 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300',
@@ -110,10 +110,10 @@ export default function Study() {
 
       {isAnswered && (
         <div className="w-full mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 transition-all duration-300">
-          <button onClick={() => handleGrade('Again')} className="py-4 rounded-2xl font-medium bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40 transition-colors border border-red-100 dark:border-red-900/30">Again</button>
-          <button onClick={() => handleGrade('Hard')} className="py-4 rounded-2xl font-medium bg-orange-50 text-orange-600 hover:bg-orange-100 dark:bg-orange-900/20 dark:text-orange-400 dark:hover:bg-orange-900/40 transition-colors border border-orange-100 dark:border-orange-900/30">Hard</button>
-          <button onClick={() => handleGrade('Good')} className="py-4 rounded-2xl font-medium bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/40 transition-colors border border-blue-100 dark:border-blue-900/30">Good</button>
-          <button onClick={() => handleGrade('Easy')} className="py-4 rounded-2xl font-medium bg-green-50 text-green-600 hover:bg-green-100 dark:bg-green-900/20 dark:text-green-400 dark:hover:bg-green-900/40 transition-colors border border-green-100 dark:border-green-900/30">Easy</button>
+          <button onClick={() => handleGrade('Again')} className="py-3.5 rounded-2xl font-medium bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40 transition-colors border border-red-100 dark:border-red-900/30">Again</button>
+          <button onClick={() => handleGrade('Hard')} className="py-3.5 rounded-2xl font-medium bg-orange-50 text-orange-600 hover:bg-orange-100 dark:bg-orange-900/20 dark:text-orange-400 dark:hover:bg-orange-900/40 transition-colors border border-orange-100 dark:border-orange-900/30">Hard</button>
+          <button onClick={() => handleGrade('Good')} className="py-3.5 rounded-2xl font-medium bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/40 transition-colors border border-blue-100 dark:border-blue-900/30">Good</button>
+          <button onClick={() => handleGrade('Easy')} className="py-3.5 rounded-2xl font-medium bg-green-50 text-green-600 hover:bg-green-100 dark:bg-green-900/20 dark:text-green-400 dark:hover:bg-green-900/40 transition-colors border border-green-100 dark:border-green-900/30">Easy</button>
         </div>
       )}
 

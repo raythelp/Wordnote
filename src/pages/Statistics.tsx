@@ -104,44 +104,44 @@ export default function Statistics() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <header className="flex justify-between items-end">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+      <header className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Your Statistics</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Your Statistics</h1>
           <p className="text-gray-500 mt-2">Track your learning progress over time.</p>
         </div>
-        <div className="flex gap-4">
-          <label className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors shadow-sm">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row gap-3 sm:gap-4">
+          <label className="flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors shadow-sm">
             <Upload size={16} /> Import JSON
             <input type="file" accept=".json" onChange={handleImport} className="hidden" />
           </label>
-          <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 rounded-lg text-sm font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
+          <button onClick={handleExport} className="flex items-center justify-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 rounded-lg text-sm font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
             <Download size={16} /> Export JSON
           </button>
         </div>
       </header>
 
-      <div className="bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm p-8 min-h-[400px]">
-        <h2 className="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-100">Learning Curve (Last 7 Days)</h2>
-        <div className="h-72 w-full relative">
+      <div className="bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm p-5 sm:p-6 md:p-8 min-h-[360px]">
+        <h2 className="text-lg sm:text-xl font-semibold mb-5 sm:mb-6 text-gray-800 dark:text-gray-100">Learning Curve (Last 7 Days)</h2>
+        <div className="h-64 sm:h-72 w-full relative">
           <Line options={chartOptions as any} data={lineData} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-900 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center justify-center text-center">
             <h3 className="text-lg font-medium text-gray-500">Total Cards Active</h3>
-            <p className="text-6xl font-bold mt-4 tracking-tight text-gray-900 dark:text-gray-100">{cards.length}</p>
+            <p className="text-5xl sm:text-6xl font-bold mt-4 tracking-tight text-gray-900 dark:text-gray-100">{cards.length}</p>
         </div>
-        <div className="bg-white dark:bg-gray-900 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center justify-center text-center">
+        <div className="bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col items-center justify-center text-center">
             <h3 className="text-lg font-medium text-gray-500">Global Success Rate</h3>
             <div className="relative mt-4">
-                <svg className="w-32 h-32 transform -rotate-90">
+                <svg className="w-28 h-28 sm:w-32 sm:h-32 transform -rotate-90">
                     <circle cx="64" cy="64" r="56" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-gray-100 dark:text-gray-800" />
                     <circle cx="64" cy="64" r="56" stroke="currentColor" strokeWidth="12" fill="transparent" strokeDasharray="351.85" strokeDashoffset={351.85 - (351.85 * successRate) / 100} className="text-indigo-500 transition-all duration-1000 ease-out" />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-3xl font-bold">{successRate}%</span>
+                    <span className="text-2xl sm:text-3xl font-bold">{successRate}%</span>
                 </div>
             </div>
         </div>

@@ -22,13 +22,13 @@ export default function WordList() {
   });
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <header className="flex justify-between items-center">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
+      <header className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Word Library</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Word Library</h1>
           <p className="text-gray-500 mt-2">Manage your vocabulary.</p>
         </div>
-        <Link to="/add" className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition-colors">
+        <Link to="/add" className="inline-flex items-center justify-center self-start px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition-colors">
           Add Word
         </Link>
       </header>
@@ -47,14 +47,50 @@ export default function WordList() {
         <select 
           value={sortParam}
           onChange={(e) => setSortParam(e.target.value as any)}
-          className="px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 text-gray-700 dark:text-gray-300 transition-all"
+          className="w-full md:w-auto px-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 text-gray-700 dark:text-gray-300 transition-all"
         >
           <option value="learnedAt">Recently Added</option>
           <option value="reviewDate">Next Review Date</option>
         </select>
       </div>
 
-      <div className="bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm">
+      <div className="md:hidden space-y-3">
+        {filteredCards.length > 0 ? (
+          filteredCards.map(card => (
+            <article key={card.id} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{card.word}</h3>
+                  <p className="mt-1 text-gray-600 dark:text-gray-400">{card.translation || '未填寫翻譯'}</p>
+                </div>
+                <button
+                  onClick={() => deleteCard(card.id)}
+                  className="text-red-500 hover:text-red-600 text-xs font-medium px-2.5 py-1 bg-red-50 dark:bg-red-900/10 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30"
+                >
+                  Delete
+                </button>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p className="text-gray-500">Next Review</p>
+                  <p className="mt-1 text-gray-700 dark:text-gray-300 font-medium">{format(card.reviewDate, 'yyyy-MM-dd')}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500">Reviews</p>
+                  <p className="mt-1 text-gray-700 dark:text-gray-300 font-medium">{card.reviewCount}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        ) : (
+          <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-8 text-center text-gray-500 shadow-sm">
+            No words found. Try adding some!
+          </div>
+        )}
+      </div>
+
+      <div className="hidden md:block bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 overflow-x-auto shadow-sm">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 text-gray-500 dark:text-gray-400 text-sm tracking-wide">

@@ -15,24 +15,24 @@ export default function Dashboard() {
   const toReviewCount = todayCards.length;
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">Overview</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Overview</h1>
         <p className="text-gray-500 mt-2">Welcome back. Here is your learning progress.</p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         <StatCard title="Cards to Review" value={toReviewCount.toString()} icon={<BookOpen size={24} className="text-indigo-500" />} />
         <StatCard title="Total Cards" value={totalCards.toString()} icon={<BarChart2 size={24} className="text-blue-500" />} />
         <StatCard title="Added Today" value={todayAdded.toString()} icon={<CalendarDays size={24} className="text-green-500" />} />
         <StatCard title="Success Rate" value={totalCards > 0 ? `${Math.round((cards.filter(c => c.easeFactor > 2).length / totalCards) * 100)}%` : '0%'} icon={<CheckCircle size={24} className="text-purple-500" />} />
       </div>
 
-      <div className="mt-8 bg-white dark:bg-gray-900 rounded-3xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div className="flex justify-between items-center mb-6">
+      <div className="mt-6 md:mt-8 bg-white dark:bg-gray-900 rounded-3xl p-5 sm:p-6 md:p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-6">
           <h2 className="text-xl font-semibold">Today's Session</h2>
           {toReviewCount > 0 && (
-            <Link to="/study" className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition-colors">
+            <Link to="/study" className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition-colors">
               Start Studying
             </Link>
           )}
@@ -60,13 +60,13 @@ export default function Dashboard() {
 
 function StatCard({ title, value, icon }: { title: string, value: string, icon: React.ReactNode }) {
   return (
-    <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4">
+    <div className="bg-white dark:bg-gray-900 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-3 sm:gap-4">
       <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-2xl">
         {icon}
       </div>
       <div>
         <h3 className="text-sm font-medium text-gray-500">{title}</h3>
-        <p className="text-2xl font-bold mt-1 tracking-tight">{value}</p>
+        <p className="text-xl sm:text-2xl font-bold mt-1 tracking-tight">{value}</p>
       </div>
     </div>
   );
